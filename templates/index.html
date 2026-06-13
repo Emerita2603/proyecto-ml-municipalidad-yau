@@ -1,0 +1,81 @@
+﻿{% extends "layout.html" %}
+{% block content %}
+<section class="card">
+    <div class="section-header">
+        <div>
+            <h2>Listado de trámites</h2>
+            <p>Expedientes registrados y evaluados por el modelo de Machine Learning.</p>
+        </div>
+        <a class="button" href="{{ url_for('registrar') }}">Nuevo trámite</a>
+    </div>
+
+    <div class="search-box" style="margin: 20px 0;">
+        <input
+            type="text"
+            id="buscarTramite"
+            placeholder="Buscar por código, ciudadano, tipo, área, riesgo o estado..."
+            onkeyup="filtrarTabla()"
+            style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 15px;"
+        >
+    </div>
+
+    {% if tramites %}
+    <div class="table-wrapper">
+        <table id="tablaTramites">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Ciudadano</th>
+                    <th>Tipo</th>
+                    <th>Área</th>
+                    <th>Riesgo</th>
+                    <th>Prioridad</th>
+                    <th>Estado</th>
+                    <th>Fecha</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in tramites %}
+                <tr>
+                    <td>{{ t.codigo }}</td>
+                    <td>{{ t.nombres }}</td>
+                    <td>{{ t.tipo_tramite }}</td>
+                    <td>{{ t.area }}</td>
+                    <td><span class="badge riesgo-{{ t.riesgo_retraso|lower }}">{{ t.riesgo_retraso }}</span></td>
+                    <td>{{ t.prioridad }}</td>
+                    <td>{{ t.estado }}</td>
+                    <td>{{ t.fecha_registro }}</td>
+                    <td><a href="{{ url_for('detalle_tramite', tramite_id=t.id) }}">Ver</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p>No hay trámites registrados todavía.</p>
+    {% endif %}
+</section>
+
+<script>
+function filtrarTabla() {
+    let input = document.getElementById("buscarTramite");
+    let filtro = input.value.toUpperCase();
+    let tabla = document.getElementById("tablaTramites");
+
+    if (!tabla) return;
+
+    let filas = tabla.getElementsByTagName("tr");
+
+    for (let i = 1; i < filas.length; i++) {
+        let texto = filas[i].textContent || filas[i].innerText;
+
+        if (texto.toUpperCase().indexOf(filtro) > -1) {
+            filas[i].style.display = "";
+        } else {
+            filas[i].style.display = "none";
+        }
+    }
+}
+</script>
+{% endblock %}

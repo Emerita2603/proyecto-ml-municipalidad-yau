@@ -1,0 +1,32 @@
+﻿{% extends "layout.html" %}
+{% block content %}
+
+<section class="card" style="max-width:500px;margin:40px auto;padding:35px;">
+
+<h2 style="text-align:center;">🔐 Login de administrador</h2>
+
+<p style="text-align:center;">
+Ingrese sus credenciales para acceder al sistema.
+</p>
+
+<form method="post" style="display:flex;flex-direction:column;gap:20px;">
+
+<label>
+Usuario
+<input type="text" name="usuario" placeholder="admin" required>
+</label>
+
+<label>
+Contraseña
+<input type="password" name="password" placeholder="123456" required>
+</label>
+
+<button class="button" type="submit">
+Ingresar
+</button>
+
+</form>
+
+</section>
+
+{% endblock %}

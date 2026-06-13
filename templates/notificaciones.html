@@ -1,0 +1,61 @@
+﻿{% extends "layout.html" %}
+{% block content %}
+<section class="card">
+    <h2>Módulo de notificaciones</h2>
+    <p>Permite simular el envío de alertas al ciudadano sobre el estado de su trámite.</p>
+
+    <form method="post" class="form-grid">
+        <label class="full">Seleccione el trámite
+            <select name="tramite_id" required>
+                {% for t in tramites %}
+                <option value="{{ t.id }}">
+                    {{ t.codigo }} - {{ t.nombres }} - {{ t.estado }}
+                </option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Tipo de notificación
+            <select name="tipo" required>
+                <option value="Correo electrónico">Correo electrónico</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="SMS">SMS</option>
+            </select>
+        </label>
+
+        <label>Motivo
+            <select name="motivo" required>
+                <option value="Cambio de estado">Cambio de estado</option>
+                <option value="Documentos faltantes">Documentos faltantes</option>
+                <option value="Trámite observado">Trámite observado</option>
+                <option value="Trámite aprobado">Trámite aprobado</option>
+                <option value="Trámite finalizado">Trámite finalizado</option>
+            </select>
+        </label>
+
+        <label class="full">Mensaje
+            <textarea name="mensaje" rows="5" required>Estimado ciudadano, se le informa que su trámite municipal ha sido actualizado. Revise el estado de su expediente para continuar con el seguimiento correspondiente.</textarea>
+        </label>
+
+        <div class="full actions">
+            <button class="button" type="submit">Simular envío de notificación</button>
+        </div>
+    </form>
+</section>
+
+{% if enviado %}
+<section class="card">
+    <h2>Notificación simulada</h2>
+    <p><strong>Trámite:</strong> {{ notificacion.codigo }}</p>
+    <p><strong>Ciudadano:</strong> {{ notificacion.nombres }}</p>
+    <p><strong>Correo:</strong> {{ notificacion.correo or 'No registrado' }}</p>
+    <p><strong>Teléfono:</strong> {{ notificacion.telefono or 'No registrado' }}</p>
+    <p><strong>Medio:</strong> {{ tipo }}</p>
+    <p><strong>Motivo:</strong> {{ motivo }}</p>
+    <p><strong>Mensaje:</strong></p>
+    <div style="padding:15px; border:1px solid #ddd; border-radius:10px; background:#f8fafc;">
+        {{ mensaje }}
+    </div>
+</section>
+{% endif %}
+{% endblock %}
